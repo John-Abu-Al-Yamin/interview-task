@@ -1,0 +1,162 @@
+
+@import "tailwindcss";
+
+@theme {
+  /* ==============================
+     COLORS
+  ============================== */
+
+  --color-white: #ffffff;
+  --color-panel-blue: #edf4ff;
+
+  --color-primary: #4e2fd2;
+  --color-primary-soft: #836ddf;
+
+  --color-text-heading: #0b0d10;
+  --color-text-strong: #1f1f1f;
+  --color-text-body: #575757;
+  --color-text-subtitle: #535457;
+  --color-text-label: #484848;
+  --color-text-muted: #6f7882;
+  --color-text-section-label: #a8b2bd;
+
+  --color-link: #0000ee;
+  --color-price-strike-red: #d8392b;
+  --color-success: #0aa288;
+
+  --color-chip-selected-border: #29ad97;
+  --color-chip-selected-bg: #f6fefc;
+  --color-chip-border: #d3d3d3;
+
+  --color-divider-step1: #6c6f73;
+  --color-divider-collapsed: #3b3b3b;
+  --color-divider-summary: #ced6de;
+
+  --color-stepper-disabled: #e6ebf0;
+  --color-stepper-bg: #f0f4f7;
+  --color-stepper-glyph: #525963;
+
+
+  /* ==============================
+     TYPOGRAPHY
+  ============================== */
+
+  --font-sans: system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  --text-step-label: 12px;
+  --text-heading: 24px;
+  --text-card-title: 18px;
+  --text-body: 15px;
+  --text-section-label: 12px;
+  --text-total-price: 28px;
+  --text-congrats: 15px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-body: 18.5px;
+
+
+  /* ==============================
+     SPACING
+  ============================== */
+
+  --spacing-container-padding: 15px;
+  --spacing-card-gap: 15px;
+  --spacing-summary-padding: 61.5px;
+  --spacing-summary-column: 52.5px;
+
+
+  /* ==============================
+     CONTAINER SIZES
+  ============================== */
+
+  --container-builder: 1213px;
+  --container-card: 224.5px;
+  --container-summary-list: 552px;
+
+
+  /* ==============================
+     RADII
+  ============================== */
+
+  --radius-panel: 10px;
+  --radius-card: 8.5px;
+  --radius-button: 7px;
+  --radius-pill: 9999px;
+
+
+  /* ==============================
+     SHADOWS
+  ============================== */
+
+  --shadow-none: none;
+}
+
+
+/* ==============================
+   ADDITIONAL COMPONENT DIMENSIONS
+============================== */
+
+:root {
+  --button-next-width: 266px;
+  --button-next-height: 39px;
+
+  --button-checkout-width: 486px;
+  --button-checkout-height: 48px;
+
+  --summary-tile-size: 42.5px;
+  --badge-height: 19.5px;
+
+  --border-width-thin: 1px;
+  --border-width-selected: 2px;
+}
+
+
+/* ==============================
+   MAIN PAGE CONTAINER
+============================== */
+
+:root {
+  --page-max-width: var(--container-builder);
+  --page-padding-inline: var(--spacing-container-padding);
+  --page-padding-block: 24px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-padding-inline: 24px;
+    --page-padding-block: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding-inline: 32px;
+    --page-padding-block: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-padding-inline: 40px;
+  }
+}
+
+.page-container {
+  width: 100%;
+  max-width: calc(var(--page-max-width) + (var(--page-padding-inline) * 2));
+  margin-inline: auto;
+  padding-inline: var(--page-padding-inline);
+  padding-block: var(--page-padding-block);
+}
+
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-heading);
+  background-color: var(--color-white);
+}
