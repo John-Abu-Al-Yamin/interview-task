@@ -1,0 +1,70 @@
+import type { AccordionStep } from "../../types";
+import { useBundle, makeSelectionKey } from "../../context/BundleContext";
+import AccordionHeader from "./AccordionHeader";
+import ProductGrid from "./Products/ProductGrid";
+
+interface AccordionProps {
+  step: AccordionStep;
+  isOpen: boolean;
+  onToggle: () => void;
+}
+
+const Accordion = ({ step, isOpen, onToggle }: AccordionProps) => {
+  const contentId = `accordion-panel-${step.id}`;
+  const { quantities } = useBundle();
+
+  const selectedCount = step.products.reduce((count, product) => {
+    if (product.variants && product.variants.length > 0) {
+      return (
+        count +
+        product.variants.filter(
+          (variant) => (quantities[makeSelectionKey(step.id, product.id, variant.id)] ?? 0) > 0,
+        ).length
+      );
+    }
+    return count + ((quantities[makeSelectionKey(step.id, product.id)] ?? 0) > 0 ? 1 : 0);
+  }, 0);
+
+  return (
+    <section
+      className={`overflow-hidden rounded-[10px] border transition-colors duration-300 ${
+        isOpen
+          ? "border-[#d7e4f7] bg-panel-blue"
+          : "border-transparent bg-white"
+      }`}
+    >
+      <AccordionHeader
+        label={step.label}
+        title={step.title}
+        icon={step.icon}
+        isOpen={isOpen}
+        onToggle={onToggle}
+        controlsId={contentId}
+        selectedCount={selectedCount}
+      />
+
+      <div
+        id={contentId}
+        role="region"
+        aria-label={step.title}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-[#dbe6f5] px-5 pb-6 pt-5 sm:px-6 sm:pb-7">
+            <p className="mb-4 text-[13px] leading-5 text-text-body">
+              {step.id === "cameras" && "Pick the cameras that fit your home. Mix and match any models."}
+              {step.id === "plans" && "Choose the subscription that gives you the right level of coverage."}
+              {step.id === "sensors" && "Add sensors to detect entry, motion, and emergencies around your home."}
+              {step.id === "protection" && "Round out your setup with accessories and extra protection."}
+            </p>
+            <ProductGrid products={step.products} stepId={step.id} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Accordion;
