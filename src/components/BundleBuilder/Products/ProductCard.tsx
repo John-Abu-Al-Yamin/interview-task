@@ -1,15 +1,16 @@
 import { useState } from "react";
 import type { Product, StepId } from "../../../types";
-import { makeSelectionKey, useBundle } from "../../../context/BundleContext";
+import { makeSelectionKey, useBundle, type CartItemInput } from "../../../context/BundleContext";
 import { resolveProductImage } from "../imageMap";
 
 interface ProductCardProps {
   product: Product;
   stepId: StepId;
+  stepTitle: string;
 }
 
-const ProductCard = ({ product, stepId }: ProductCardProps) => {
-  const { getQuantity, setQuantity } = useBundle();
+const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
+  const { getQuantity, setItemQuantity } = useBundle();
   const hasVariants = Boolean(product.variants && product.variants.length > 0);
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     product.variants?.[0]?.id ?? "default",
@@ -25,12 +26,29 @@ const ProductCard = ({ product, stepId }: ProductCardProps) => {
     ? product.variants?.find((v) => v.id === selectedVariantId) ?? product.variants?.[0]
     : undefined;
 
-  const displayImage = resolveProductImage(selectedVariant?.image ?? product.image);
+  const displayImageName = selectedVariant?.image ?? product.image;
+  const displayImage = resolveProductImage(displayImageName);
   const description = product.description ?? "";
   const canToggleDescription = description.length > 90;
 
   const setQty = (next: number) => {
-    setQuantity(selectionKey, next);
+    const item: CartItemInput = {
+      key: selectionKey,
+      stepId,
+      stepTitle,
+      productId: product.id,
+      name: product.name,
+      image: displayImageName,
+      description: product.description ?? "",
+      originalPrice: product.originalPrice ?? "",
+      price: product.price ?? "",
+      discount: product.discount ?? "",
+      badge: product.badge ?? "",
+      variantId: hasVariants ? activeKey : "",
+      variantName: selectedVariant?.name ?? "",
+      features: product.features ?? [],
+    };
+    setItemQuantity(item, next);
   };
 
   return (
@@ -41,7 +59,7 @@ const ProductCard = ({ product, stepId }: ProductCardProps) => {
           : "border-[#d9dce2] shadow-[0_1px_2px_rgba(11,13,16,0.04)]"
       }`}
     >
-      <div className="relative flex aspect-[4/3.7] w-full shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#f6f7f9]">
+      <div className="relative flex aspect-[4/3.2] w-full shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#f6f7f9] md:aspect-[4/3.7]">
         {product.discount ? (
           <span className="absolute left-3 top-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold leading-none tracking-[0.01em] text-white">
             <span className="truncate">{product.discount.trim()}</span>
@@ -52,7 +70,7 @@ const ProductCard = ({ product, stepId }: ProductCardProps) => {
             src={displayImage}
             alt={selectedVariant ? `${product.name} - ${selectedVariant.name}` : product.name}
             loading="lazy"
-            className="block h-full max-h-full w-full max-w-full object-contain p-5"
+            className="block h-full max-h-full w-full max-w-full object-contain p-6 md:p-5"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center px-4 text-center text-sm text-text-muted">

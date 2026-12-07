@@ -7,9 +7,11 @@ interface AccordionProps {
   step: AccordionStep;
   isOpen: boolean;
   onToggle: () => void;
+  nextButtonLabel?: string;
+  onNext?: () => void;
 }
 
-const Accordion = ({ step, isOpen, onToggle }: AccordionProps) => {
+const Accordion = ({ step, isOpen, onToggle, nextButtonLabel, onNext }: AccordionProps) => {
   const contentId = `accordion-panel-${step.id}`;
   const { quantities } = useBundle();
 
@@ -59,7 +61,18 @@ const Accordion = ({ step, isOpen, onToggle }: AccordionProps) => {
               {step.id === "sensors" && "Add sensors to detect entry, motion, and emergencies around your home."}
               {step.id === "protection" && "Round out your setup with accessories and extra protection."}
             </p>
-            <ProductGrid products={step.products} stepId={step.id} />
+            <ProductGrid products={step.products} stepId={step.id} stepTitle={step.title} />
+            {nextButtonLabel && onNext ? (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={onNext}
+                  className="h-9 w-44 max-w-full rounded-lg border border-[#4E2FD2] bg-transparent text-xs font-medium text-[#4E2FD2] transition-colors duration-200 hover:bg-[#4E2FD2]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E2FD2]/30 sm:h-10 sm:w-56 sm:text-sm"
+                >
+                  {nextButtonLabel}
+                </button>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { IoIosArrowDropdownCircle } from "react-icons/io";
 
 type IconName = "camera" | "plan" | "sensor" | "shield";
 
@@ -87,14 +88,12 @@ const AccordionHeader = ({
           </span>
         ) : null}
         <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-text-heading transition-transform duration-300 ease-out ${
-            isOpen ? "rotate-180 bg-primary/10 text-primary" : "rotate-0 bg-transparent"
+          className={`inline-flex shrink-0 text-primary transition-transform duration-300 ease-in-out ${
+            isOpen ? "rotate-180" : "rotate-0"
           }`}
           aria-hidden="true"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
-          </svg>
+          <IoIosArrowDropdownCircle className="h-6 w-6" />
         </span>
       </div>
     </button>
