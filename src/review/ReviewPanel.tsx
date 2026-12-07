@@ -123,7 +123,7 @@ const ReviewPanel = () => {
   const isEmpty = items.length === 0;
 
   const financingPill = (
-    <span className="inline-flex h-[30px] w-[140px] shrink-0 items-center justify-center rounded-[4px] bg-primary text-[12px] font-medium leading-none text-white">
+    <span className="inline-flex h-7.5 w-35 shrink-0 items-center justify-center rounded bg-primary text-xs font-medium leading-none text-white">
       as low as $19.19/mo
     </span>
   );
@@ -131,11 +131,11 @@ const ReviewPanel = () => {
   const priceSummary = (
     <div className="flex items-center gap-3">
       {showOriginal ? (
-        <span className="text-[16px] leading-none text-[#8f959d] line-through decoration-[#9aa0a6] sm:text-[18px] lg:text-[24px]">
+        <span className="text-base leading-none text-text-faint-alt line-through decoration-text-faint-mid-alt sm:text-lg lg:text-2xl">
           {formatMoney(totals.oneTimeOriginal)}
         </span>
       ) : null}
-      <span className="text-[28px] font-bold leading-none tracking-[-0.03em] text-primary sm:text-[34px] lg:text-[52px]">
+      <span className="text-hero-price-xs font-bold leading-none tracking-tight-xl text-primary sm:text-hero-price-sm lg:text-hero-price-lg">
         {formatMoney(totals.oneTimeFinal)}
       </span>
     </div>
@@ -143,21 +143,21 @@ const ReviewPanel = () => {
 
   return (
     <section
-      className="mt-6 rounded-[var(--radius-panel)] bg-panel-blue px-[var(--spacing-container-padding)] py-6 sm:px-8 sm:py-8 lg:px-[var(--spacing-summary-padding)] lg:py-10"
+      className="mt-6 rounded-panel bg-panel-blue px-(--spacing-container-padding) py-6 sm:px-8 sm:py-8 lg:px-(--spacing-summary-padding) lg:py-10"
       aria-label="Your security system summary"
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,var(--container-summary-list))_minmax(280px,1fr)] lg:items-start lg:gap-[var(--spacing-summary-column)]">
-        <div className="min-w-0 max-w-[var(--container-summary-list)]">
-          <h2 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-text-heading sm:text-[32px] sm:leading-[1.12] lg:text-[36px] lg:leading-[1.1]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,var(--container-summary-list))_minmax(17.5rem,1fr)] lg:items-start lg:gap-(--spacing-summary-column)">
+        <div className="min-w-0 max-w-(--container-summary-list)">
+          <h2 className="text-review-title-xs font-semibold leading-tight tracking-tight-lg text-text-heading sm:text-review-title-sm sm:leading-tight lg:text-review-title lg:leading-tight">
             Your security system
           </h2>
-          <p className="mt-2 text-[15px] leading-6 text-text-subtitle sm:text-[16px] sm:leading-7">
+          <p className="mt-2 text-body leading-6 text-text-subtitle sm:text-base sm:leading-7">
             Build a custom system and get it shipped free today.
           </p>
 
           <div className="mt-8">
             {isEmpty ? (
-              <p className="rounded-[8px] border border-dashed border-divider-summary bg-white/60 px-4 py-6 text-[14px] text-text-muted">
+              <p className="rounded-lg border border-dashed border-divider-summary bg-white/60 px-4 py-6 text-sm-plus text-text-muted">
                 Your selected products will appear here. Choose items above to
                 build your system.
               </p>
@@ -166,7 +166,7 @@ const ReviewPanel = () => {
                 {groups.map((group) => (
                   <div key={group.stepId}>
                     <div className="flex items-center gap-4">
-                      <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-section-label">
+                      <span className="shrink-0 text-2xs font-semibold uppercase tracking-label text-text-section-label">
                         {group.label}
                       </span>
                       <div
@@ -206,9 +206,9 @@ const ReviewPanel = () => {
                   </div>
                 ))}
 
-                <div className="flex items-center gap-3 pt-1 text-[16px] text-text-strong">
+                <div className="flex items-center gap-3 pt-1 text-base text-text-strong">
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#20b79a]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-success-soft"
                     aria-hidden="true"
                   >
                     <svg
@@ -228,7 +228,7 @@ const ReviewPanel = () => {
                     </svg>
                   </span>
                   <span>Free shipping</span>
-                  <span className="ml-auto text-[16px] font-semibold text-success">
+                  <span className="ml-auto text-base font-semibold text-success">
                     FREE
                   </span>
                 </div>
@@ -237,14 +237,14 @@ const ReviewPanel = () => {
           </div>
         </div>
 
-        <div className="min-w-0 lg:ml-auto lg:w-full lg:max-w-[var(--button-checkout-width)] lg:pl-2 lg:pt-1">
+        <div className="min-w-0 lg:ml-auto lg:w-full lg:max-w-(--button-checkout-width) lg:pl-2 lg:pt-1">
           <div className="flex items-center justify-between gap-4 lg:justify-start">
             <img
               src={wyzeWarrantyPlus}
               alt="Wyze Warranty Plus"
               className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28"
             />
-            <div className="hidden text-lg font-normal leading-[1.4] text-text-body lg:block">
+            <div className="hidden text-lg font-normal leading-copy text-text-body lg:block">
               <p className="mb-4 text-xl font-bold text-text-strong">
                 30-day hassle-free returns
               </p>
@@ -263,7 +263,7 @@ const ReviewPanel = () => {
             {priceSummary}
           </div>
 
-          <p className="mt-4 text-center text-[14px] leading-5 font-medium text-success sm:text-[16px] sm:leading-6">
+          <p className="mt-4 text-center text-sm leading-5 font-medium text-success sm:text-base sm:leading-6">
             {totals.savings > 0
               ? `Congrats! You’ve saved ${formatMoney(totals.savings)} on your system.`
               : "Build your system and see your savings here."}
@@ -274,7 +274,7 @@ const ReviewPanel = () => {
             onClick={() =>
               toast.success("You will be redirected to the payment page.")
             }
-            className="mt-1 inline-flex h-[var(--button-checkout-height)] w-full items-center justify-center rounded-[4px] bg-primary px-6 text-[18px] font-semibold text-white transition-colors hover:bg-primary-soft"
+            className="mt-1 inline-flex h-(--button-checkout-height) w-full items-center justify-center rounded bg-primary px-6 text-lg font-semibold text-white transition-colors hover:bg-primary-soft"
           >
             Checkout
           </button>
@@ -283,13 +283,13 @@ const ReviewPanel = () => {
             <button
               type="button"
               onClick={handleSave}
-              className="text-[16px] leading-6 text-text-strong underline decoration-[#7f868f] underline-offset-[3px] transition-colors hover:text-primary"
+              className="text-base leading-6 text-text-strong underline decoration-text-link-muted underline-offset-4 transition-colors hover:text-primary"
             >
               Save my system for later
             </button>
             {saveMessage ? (
               <p
-                className="mt-2 text-[12px] text-text-muted"
+                className="mt-2 text-xs text-text-muted"
                 aria-live="polite"
               >
                 {saveMessage}

@@ -29,9 +29,9 @@ const Accordion = ({ step, isOpen, onToggle, nextButtonLabel, onNext }: Accordio
 
   return (
     <section
-      className={`overflow-hidden rounded-[10px] border transition-colors duration-300 ${
+      className={`overflow-hidden rounded-panel border transition-colors duration-300 ${
         isOpen
-          ? "border-[#d7e4f7] bg-panel-blue"
+          ? "border-border-panel bg-panel-blue"
           : "border-transparent bg-white"
       }`}
     >
@@ -54,8 +54,8 @@ const Accordion = ({ step, isOpen, onToggle, nextButtonLabel, onNext }: Accordio
         }`}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-[#dbe6f5] px-5 pb-6 pt-5 sm:px-6 sm:pb-7">
-            <p className="mb-4 text-[13px] leading-5 text-text-body">
+          <div className="border-t border-border-panel-inner px-5 pb-6 pt-5 sm:px-6 sm:pb-7">
+            <p className="mb-4 text-xs-plus leading-5 text-text-body">
               {step.id === "cameras" && "Pick the cameras that fit your home. Mix and match any models."}
               {step.id === "plans" && "Choose the subscription that gives you the right level of coverage."}
               {step.id === "sensors" && "Add sensors to detect entry, motion, and emergencies around your home."}
@@ -67,7 +67,7 @@ const Accordion = ({ step, isOpen, onToggle, nextButtonLabel, onNext }: Accordio
                 <button
                   type="button"
                   onClick={onNext}
-                  className="h-9 w-44 max-w-full rounded-lg border border-[#4E2FD2] bg-transparent text-xs font-medium text-[#4E2FD2] transition-colors duration-200 hover:bg-[#4E2FD2]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E2FD2]/30 sm:h-10 sm:w-56 sm:text-sm"
+                  className="h-9 w-44 max-w-full rounded-lg border border-primary bg-transparent text-xs font-medium text-primary transition-colors duration-200 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-10 sm:w-56 sm:text-sm"
                 >
                   {nextButtonLabel}
                 </button>

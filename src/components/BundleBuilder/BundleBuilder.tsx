@@ -36,7 +36,7 @@ const BundleBuilder = () => {
 
   return (
     <div className="">
-      <div className="overflow-hidden rounded-[12px] border border-[#d9dde2] bg-white">
+      <div className="overflow-hidden rounded-xl border border-border-shell bg-white">
         {steps.map((step, index) => {
           const nextStepId = nextStepById[step.id];
           return (
@@ -50,7 +50,7 @@ const BundleBuilder = () => {
               />
               {index < steps.length - 1 ? (
                 <div
-                  className="mx-5 border-t border-[#d7dadd] sm:mx-6"
+                  className="mx-5 border-t border-border-divider sm:mx-6"
                   aria-hidden="true"
                 />
               ) : null}

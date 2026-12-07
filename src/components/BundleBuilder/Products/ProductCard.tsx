@@ -53,15 +53,15 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
 
   return (
     <article
-      className={`flex min-w-0 w-full flex-col self-start rounded-[10px] border bg-white p-4 box-border transition-[border-color,box-shadow] duration-200 ${
+      className={`flex min-w-0 w-full flex-col self-start rounded-panel border bg-white p-4 box-border transition-[border-color,box-shadow] duration-200 ${
         isSelected
-          ? "border-primary shadow-[0_0_0_1px_rgba(78,47,210,0.28)]"
-          : "border-[#d9dce2] shadow-[0_1px_2px_rgba(11,13,16,0.04)]"
+          ? "border-primary shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-primary)_28%,transparent)]"
+          : "border-border-card shadow-[0_1px_2px_color-mix(in_srgb,var(--color-text-heading)_4%,transparent)]"
       }`}
     >
-      <div className="relative flex aspect-[4/3.2] w-full shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#f6f7f9] md:aspect-[4/3.7]">
+      <div className="relative flex aspect-[4/3.2] w-full shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-muted md:aspect-[4/3.7]">
         {product.discount ? (
-          <span className="absolute left-3 top-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center rounded-full bg-primary px-3 py-1.5 text-[11px] font-semibold leading-none tracking-[0.01em] text-white">
+          <span className="absolute left-3 top-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center rounded-full bg-primary px-3 py-1.5 text-2xs font-semibold leading-none tracking-badge text-white">
             <span className="truncate">{product.discount.trim()}</span>
           </span>
         ) : null}
@@ -80,25 +80,25 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
       </div>
 
       <div className="mt-4 flex min-w-0 flex-1 flex-col">
-        <h3 className="min-h-[44px] break-words text-[18px] font-semibold leading-[1.25] tracking-[-0.01em] text-text-heading [overflow-wrap:anywhere]">
+        <h3 className="min-h-11 break-words text-card-title font-semibold leading-tight tracking-tight-ui text-text-heading [overflow-wrap:anywhere]">
           {product.name}
         </h3>
 
         {description ? (
           <div className="min-w-0 mt-2">
             <p
-              className={`break-words text-[13px] leading-[1.55] text-text-body [overflow-wrap:anywhere] ${
-                isDescriptionExpanded ? "" : "line-clamp-3 min-h-[60px]"
+              className={`break-words text-xs-plus leading-description text-text-body [overflow-wrap:anywhere] ${
+                isDescriptionExpanded ? "" : "line-clamp-3 min-h-15"
               }`}
             >
               {description}
             </p>
-            <div className="mt-1 min-h-[20px]">
+            <div className="mt-1 min-h-5">
               {canToggleDescription ? (
                 <button
                   type="button"
                   onClick={() => setIsDescriptionExpanded((v) => !v)}
-                  className="inline-flex max-w-full text-[13px] font-medium leading-[1.55] text-primary underline decoration-primary underline-offset-2 transition-colors hover:text-primary-soft"
+                  className="inline-flex max-w-full text-xs-plus font-medium leading-description text-primary underline decoration-primary underline-offset-2 transition-colors hover:text-primary-soft"
                   aria-expanded={isDescriptionExpanded}
                 >
                   {isDescriptionExpanded ? "Show Less" : "Learn More"}
@@ -107,7 +107,7 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
             </div>
           </div>
         ) : (
-          <div className="mt-2 min-h-[80px]" aria-hidden="true" />
+          <div className="mt-2 min-h-20" aria-hidden="true" />
         )}
 
         {hasVariants ? (
@@ -125,13 +125,13 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
                     aria-checked={isActive}
                     aria-label={`${variant.name}${variantQty > 0 ? `, quantity ${variantQty}` : ""}`}
                     onClick={() => setSelectedVariantId(variant.id)}
-                    className={`flex min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-[6px] border px-1 py-1.5 text-left transition-colors duration-150 ${
+                    className={`flex min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-md border px-1 py-1.5 text-left transition-colors duration-150 ${
                       isActive
-                        ? "border-primary bg-[#f6f4ff] text-text-heading shadow-[inset_0_0_0_1px_rgba(78,47,210,0.18)]"
-                        : "border-[#d6d9df] bg-white text-text-body hover:border-[#bfc4cd]"
+                        ? "border-primary bg-surface-tint text-text-heading shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-primary)_18%,transparent)]"
+                        : "border-border-variant bg-white text-text-body hover:border-border-variant-hover"
                     }`}
                   >
-                    <span className="flex h-[20px] w-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[3px] bg-[#f6f7f9]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-surface-muted">
                       {variantImage ? (
                         <img
                           src={variantImage}
@@ -141,10 +141,10 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
                           className="block h-full w-full max-w-full object-contain p-px"
                         />
                       ) : (
-                        <span className="h-3 w-3 rounded-full bg-[#d1d5db]" aria-hidden="true" />
+                        <span className="h-3 w-3 rounded-full bg-placeholder" aria-hidden="true" />
                       )}
                     </span>
-                    <span className="whitespace-nowrap text-[11px] font-medium leading-none tracking-[-0.01em] text-inherit">
+                    <span className="whitespace-nowrap text-2xs font-medium leading-none tracking-tight-ui text-inherit">
                       {variant.name}
                     </span>
                   </button>
@@ -153,7 +153,7 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
             </div>
           </div>
         ) : (
-          <div className="mt-4 min-h-[38px]" aria-hidden="true" />
+          <div className="mt-4 min-h-9.5" aria-hidden="true" />
         )}
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-5">
@@ -163,12 +163,12 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
               onClick={() => setQty(currentQty - 1)}
               disabled={currentQty === 0}
               aria-label={`Decrease quantity of ${selectedVariant ? `${product.name} ${selectedVariant.name}` : product.name}`}
-              className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[4px] border border-[#d5d8de] bg-white text-[18px] leading-none text-text-heading transition-colors hover:border-[#b9bec8] hover:bg-[#fafafa] disabled:cursor-not-allowed disabled:border-[#e3e5e9] disabled:bg-[#fbfbfc] disabled:text-[#c2c6ce]"
+              className="flex size-7.5 shrink-0 items-center justify-center rounded border border-border-control bg-white text-lg leading-none text-text-heading transition-colors hover:border-border-control-hover hover:bg-surface-hover disabled:cursor-not-allowed disabled:border-border-control-disabled disabled:bg-surface-subtle disabled:text-text-disabled"
             >
               <span aria-hidden="true" className="-mt-px">−</span>
             </button>
             <span
-              className="flex h-[30px] min-w-[34px] items-center justify-center px-1 text-[14px] font-medium leading-none tabular-nums text-text-heading"
+              className="flex h-7.5 min-w-8.5 items-center justify-center px-1 text-sm font-medium leading-none tabular-nums text-text-heading"
               aria-live="polite"
               aria-label="Quantity"
             >
@@ -178,7 +178,7 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
               type="button"
               onClick={() => setQty(currentQty + 1)}
               aria-label={`Increase quantity of ${selectedVariant ? `${product.name} ${selectedVariant.name}` : product.name}`}
-              className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[4px] border border-[#d5d8de] bg-white text-[18px] leading-none text-text-heading transition-colors hover:border-[#b9bec8] hover:bg-[#fafafa]"
+              className="flex size-7.5 shrink-0 items-center justify-center rounded border border-border-control bg-white text-lg leading-none text-text-heading transition-colors hover:border-border-control-hover hover:bg-surface-hover"
             >
               <span aria-hidden="true" className="-mt-px">+</span>
             </button>
@@ -186,12 +186,12 @@ const ProductCard = ({ product, stepId, stepTitle }: ProductCardProps) => {
 
           <div className="flex min-w-0 flex-wrap items-baseline justify-end gap-x-2 gap-y-1 text-right">
             {product.originalPrice ? (
-              <span className="whitespace-nowrap text-[13px] leading-none text-[#8c9098] line-through decoration-[#9a9ea6]">
+              <span className="whitespace-nowrap text-xs-plus leading-none text-text-faint line-through decoration-text-faint-mid">
                 {product.originalPrice}
               </span>
             ) : null}
             {product.price ? (
-              <span className="whitespace-nowrap text-[18px] font-semibold leading-none tracking-[-0.01em] text-text-heading">
+              <span className="whitespace-nowrap text-price-lg font-semibold leading-none tracking-tight-ui text-text-heading">
                 {product.price}
               </span>
             ) : null}

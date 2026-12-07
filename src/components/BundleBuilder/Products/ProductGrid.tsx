@@ -10,7 +10,7 @@ interface ProductGridProps {
 const ProductGrid = ({ products, stepId, stepTitle }: ProductGridProps) => {
   if (products.length === 0) {
     return (
-      <p className="rounded-[8px] border border-dashed border-chip-border bg-white/70 px-4 py-6 text-sm text-text-muted">
+      <p className="rounded-lg border border-dashed border-chip-border bg-white/70 px-4 py-6 text-sm text-text-muted">
         No products available for this step.
       </p>
     );

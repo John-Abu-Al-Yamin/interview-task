@@ -8,6 +8,10 @@
 
   --color-white: #ffffff;
   --color-panel-blue: #edf4ff;
+  --color-surface-muted: #f6f7f9;
+  --color-surface-tint: #f6f4ff;
+  --color-surface-subtle: #fbfbfc;
+  --color-surface-hover: #fafafa;
 
   --color-primary: #4e2fd2;
   --color-primary-soft: #836ddf;
@@ -19,10 +23,19 @@
   --color-text-label: #484848;
   --color-text-muted: #6f7882;
   --color-text-section-label: #a8b2bd;
+  --color-text-faint: #8c9098;
+  --color-text-faint-alt: #8f959d;
+  --color-text-faint-mid: #9a9ea6;
+  --color-text-faint-mid-alt: #9aa0a6;
+  --color-text-icon: #6f7680;
+  --color-text-icon-muted: #5f6670;
+  --color-text-disabled: #c2c6ce;
+  --color-text-link-muted: #7f868f;
 
   --color-link: #0000ee;
   --color-price-strike-red: #d8392b;
   --color-success: #0aa288;
+  --color-success-soft: #20b79a;
 
   --color-chip-selected-border: #29ad97;
   --color-chip-selected-bg: #f6fefc;
@@ -31,6 +44,18 @@
   --color-divider-step1: #6c6f73;
   --color-divider-collapsed: #3b3b3b;
   --color-divider-summary: #ced6de;
+  --color-border-shell: #d9dde2;
+  --color-border-divider: #d7dadd;
+  --color-border-panel: #d7e4f7;
+  --color-border-panel-inner: #dbe6f5;
+  --color-border-card: #d9dce2;
+  --color-border-control: #d5d8de;
+  --color-border-control-hover: #b9bec8;
+  --color-border-control-disabled: #e3e5e9;
+  --color-border-variant: #d6d9df;
+  --color-border-variant-hover: #bfc4cd;
+  --color-placeholder: #d1d5db;
+  --color-placeholder-surface: #eef1f5;
 
   --color-stepper-disabled: #e6ebf0;
   --color-stepper-bg: #f0f4f7;
@@ -51,6 +76,16 @@
   --text-section-label: 12px;
   --text-total-price: 28px;
   --text-congrats: 15px;
+  --text-2xs: 11px;
+  --text-xs-plus: 13px;
+  --text-sm-plus: 14px;
+  --text-price-lg: 18px;
+  --text-review-title: 36px;
+  --text-review-title-sm: 32px;
+  --text-review-title-xs: 28px;
+  --text-hero-price-lg: 52px;
+  --text-hero-price-sm: 34px;
+  --text-hero-price-xs: 28px;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -58,6 +93,14 @@
   --font-weight-bold: 700;
 
   --leading-body: 18.5px;
+  --leading-copy: 1.4;
+  --leading-description: 1.55;
+  --tracking-badge: 0.01em;
+  --tracking-tight-ui: -0.01em;
+  --tracking-tight-lg: -0.02em;
+  --tracking-tight-xl: -0.03em;
+  --tracking-label: 0.08em;
+  --tracking-step: 0.12em;
 
 
   /* ==============================

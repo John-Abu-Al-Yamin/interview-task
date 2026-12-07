@@ -60,7 +60,7 @@ const AccordionHeader = ({
       className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
     >
       <div className="flex min-w-0 flex-col">
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-text-muted uppercase">
+        <p className="text-2xs font-semibold tracking-step text-text-muted uppercase">
           {label}
         </p>
         <div className="mt-2 flex min-w-0 items-center gap-3">
@@ -73,7 +73,7 @@ const AccordionHeader = ({
           >
             {icons[icon]}
           </span>
-          <h2 className="min-w-0 text-[20px] font-semibold leading-tight text-text-heading sm:text-[24px]">
+          <h2 className="min-w-0 text-xl font-semibold leading-tight text-text-heading sm:text-heading">
             {title}
           </h2>
         </div>
@@ -81,7 +81,7 @@ const AccordionHeader = ({
       <div className="flex shrink-0 items-center gap-3 sm:gap-4">
         {selectedCount > 0 ? (
           <span
-            className="inline-flex items-center rounded-full bg-primary/8 px-2.5 py-1 text-[12px] font-medium leading-none text-primary"
+            className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium leading-none text-primary"
             aria-label={`${selectedCount} selected`}
           >
             {selectedCount} selected

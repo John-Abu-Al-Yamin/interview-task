@@ -46,7 +46,7 @@ const ReviewItem = ({ item, onQuantityChange }: ReviewItemProps) => {
 
   return (
     <div className="flex items-start gap-3 py-2 sm:items-center">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
         {image ? (
           <img
             src={image}
@@ -55,13 +55,13 @@ const ReviewItem = ({ item, onQuantityChange }: ReviewItemProps) => {
             loading="lazy"
           />
         ) : (
-          <div className="h-full w-full bg-[#eef1f5]" aria-hidden="true" />
+          <div className="h-full w-full bg-placeholder-surface" aria-hidden="true" />
         )}
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-          <p className="min-w-0 flex-1 truncate text-[15px] leading-6 text-text-strong sm:text-[16px]">
+          <p className="min-w-0 flex-1 truncate text-body leading-6 text-text-strong sm:text-base">
             {nameParts ? (
               <>
                 <span>{nameParts[0]}</span>
@@ -76,44 +76,44 @@ const ReviewItem = ({ item, onQuantityChange }: ReviewItemProps) => {
           </p>
 
           <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end sm:gap-4">
-            <div className="flex items-center gap-2 text-[#6f7680]">
+            <div className="flex items-center gap-2 text-text-icon">
               <button
                 type="button"
                 onClick={() => onQuantityChange(item.quantity - 1)}
                 aria-label={`Decrease quantity of ${item.name}`}
-                className="flex h-5 w-5 items-center justify-center text-[16px] leading-none transition-colors hover:text-text-heading"
+                className="flex h-5 w-5 items-center justify-center text-base leading-none transition-colors hover:text-text-heading"
               >
                 <span aria-hidden="true">−</span>
               </button>
-              <span className="min-w-[12px] text-center text-[14px] leading-none tabular-nums text-[#5f6670]">
+              <span className="min-w-3 text-center text-sm leading-none tabular-nums text-text-icon-muted">
                 {item.quantity}
               </span>
               <button
                 type="button"
                 onClick={() => onQuantityChange(item.quantity + 1)}
                 aria-label={`Increase quantity of ${item.name}`}
-                className="flex h-5 w-5 items-center justify-center text-[16px] leading-none transition-colors hover:text-text-heading"
+                className="flex h-5 w-5 items-center justify-center text-base leading-none transition-colors hover:text-text-heading"
               >
                 <span aria-hidden="true">+</span>
               </button>
             </div>
 
-            <div className="flex min-w-[96px] items-baseline justify-end gap-2 text-right sm:min-w-[132px] sm:gap-3">
+            <div className="flex min-w-24 items-baseline justify-end gap-2 text-right sm:min-w-33 sm:gap-3">
               {hasDiscount && lineOriginal !== null ? (
-                <span className="text-[13px] leading-none text-[#8f959d] line-through decoration-[#9aa0a6] sm:text-[14px]">
+                <span className="text-xs-plus leading-none text-text-faint-alt line-through decoration-text-faint-mid-alt sm:text-sm">
                   {formatMoney(lineOriginal)}
                   {monthly ? "/mo" : ""}
                 </span>
               ) : null}
               {showFree ? (
-                <span className="text-[15px] font-semibold leading-none text-primary sm:text-[16px]">FREE</span>
+                <span className="text-body font-semibold leading-none text-primary sm:text-base">FREE</span>
               ) : linePrice !== null ? (
-                <span className={`text-[15px] font-semibold leading-none sm:text-[16px] ${hasDiscount || item.name === "Cam Unlimited" ? "text-primary" : "text-text-heading"}`}>
+                <span className={`text-body font-semibold leading-none sm:text-base ${hasDiscount || item.name === "Cam Unlimited" ? "text-primary" : "text-text-heading"}`}>
                   {formatMoney(linePrice)}
                   {monthly ? "/mo" : ""}
                 </span>
               ) : (
-                <span className="text-[15px] font-semibold leading-none text-text-heading sm:text-[16px]">
+                <span className="text-body font-semibold leading-none text-text-heading sm:text-base">
                   {displayPrice(item.price)}
                 </span>
               )}
